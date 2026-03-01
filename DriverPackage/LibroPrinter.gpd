@@ -1,0 +1,108 @@
+*% ===========================================================
+*% LibroPrinter.gpd
+*% Generic Printer Description for 80mm Libro Printer
+*% JY-P1000 / ESC/POS 호환 감열지 프린터
+*% ===========================================================
+
+*GPDSpecVersion: "1.0"
+*GPDFileName: "LibroPrinter.gpd"
+*GPDFileVersion: "1.0"
+
+*Include: "StdNames.gpd"
+*Include: "ttfsub.gpd"
+
+*ModelName: "80mm Libro Printer"
+*MasterUnits: PAIR(203, 203)
+*ResourceDLL: "unires.dll"
+*PrinterType: SERIAL
+*MaxCopies: 1
+
+*% ==================== 해상도 ====================
+*Feature: Resolution
+{
+    *rcNameID: =RESOLUTION_DISPLAY
+    *DefaultOption: 203dpi
+    *Option: 203dpi
+    {
+        *Name: "203 x 203 dpi"
+        *DPI: PAIR(203, 203)
+        *TextDPI: PAIR(203, 203)
+        *SpotDiameter: 100
+    }
+}
+
+*% ==================== 용지 크기 ====================
+*Feature: PaperSize
+{
+    *rcNameID: =PAPER_SIZE_DISPLAY
+    *DefaultOption: LIBRO_80_300
+
+    *Option: LIBRO_80_100
+    {
+        *rcNameID: 258
+        *PageDimensions: PAIR(638, 799)
+        *PrintableArea: PAIR(576, 799)
+        *PrintableOrigin: PAIR(31, 0)
+        *Command: CmdSelect
+        {
+            *Order: DOC_SETUP.3
+            *Cmd: ""
+        }
+    }
+
+    *Option: LIBRO_80_200
+    {
+        *rcNameID: 259
+        *PageDimensions: PAIR(638, 1598)
+        *PrintableArea: PAIR(576, 1598)
+        *PrintableOrigin: PAIR(31, 0)
+        *Command: CmdSelect
+        {
+            *Order: DOC_SETUP.3
+            *Cmd: ""
+        }
+    }
+
+    *Option: LIBRO_80_300
+    {
+        *rcNameID: 260
+        *PageDimensions: PAIR(638, 2398)
+        *PrintableArea: PAIR(576, 2398)
+        *PrintableOrigin: PAIR(31, 0)
+        *Command: CmdSelect
+        {
+            *Order: DOC_SETUP.3
+            *Cmd: ""
+        }
+    }
+}
+
+*% ==================== ESC/POS 명령어 ====================
+
+*Command: CmdStartDoc
+{
+    *Order: DOC_SETUP.1
+    *Cmd: "<1B>@"
+}
+
+*Command: CmdEndDoc
+{
+    *Order: DOC_FINISH.1
+    *Cmd: "<1B>d<03><1D>V<00>"
+}
+
+*Command: CmdStartPage
+{
+    *Order: PAGE_SETUP.1
+    *Cmd: ""
+}
+
+*Command: CmdEndPage
+{
+    *Order: PAGE_FINISH.1
+    *Cmd: "<0A>"
+}
+
+*Command: CmdCR { *Cmd: "<0D>" }
+*Command: CmdLF { *Cmd: "<0A>" }
+*Command: CmdFF { *Cmd: "<0C>" }

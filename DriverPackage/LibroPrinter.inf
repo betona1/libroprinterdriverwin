@@ -1,0 +1,43 @@
+; ===========================================================
+; LibroPrinter.inf
+; Windows 프린터 드라이버 설치 정보
+; 80mm 감열지 프린터 (JY-P1000 호환)
+;
+; 참고: 이 INF는 V3 UniDrv 기반이며, 실제 배포에는
+;       WHQL 인증 또는 자체 서명이 필요합니다.
+; ===========================================================
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Printer
+ClassGUID   = {4d36e979-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderString%
+DriverVer   = 03/01/2026, 1.0.0.0
+CatalogFile = LibroPrinter.cat
+
+[Manufacturer]
+%ManufacturerName% = Standard, NTamd64
+
+[Standard.NTamd64]
+"80mm Libro Printer" = LibroPrinter, USBPRINT\80mm_Libro_Printer
+"80mm Libro Printer" = LibroPrinter, LPTENUM\80mm_Libro_Printer
+
+[LibroPrinter]
+CopyFiles = @LibroPrinter.gpd
+
+[LibroPrinter.Services]
+; No services needed for V3 UniDrv
+
+[DestinationDirs]
+DefaultDestDir = 66000
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+LibroPrinter.gpd = 1
+
+[Strings]
+ProviderString     = "BitInfo"
+ManufacturerName   = "BitInfo Co., Ltd."
+DiskName           = "80mm Libro Printer Driver Disk"
